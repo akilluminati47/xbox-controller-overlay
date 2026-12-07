@@ -1,0 +1,15 @@
+{
+    "display_name": "Gamepad Background Input",
+    "id": "d77091be-2bbc-4d97-9145-798e841b994b",
+    "version": "1.0.0",
+    "authors": ["akilluminati47"],
+    "name": "gamepad-background-input",
+    "description": "Controller overlays keep working while OBS isn't the focused window.",
+    "long_description": "OBS's browser only gets controller input while OBS is the focused window, so controller overlays freeze the moment you click into a game. This plugin fills in the controller state from XInput while OBS is in the background. It runs only inside OBS and only reads the controller: nothing is sent to your games.",
+    "urls": {
+        "repository": "https://github.com/akilluminati47/xbox-controller-overlay",
+        "support": "https://github.com/akilluminati47/xbox-controller-overlay/issues"
+    },
+    "has_banner": false,
+    "has_icon": false
+}

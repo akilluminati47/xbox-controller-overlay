@@ -81,6 +81,40 @@ The camera fills that rect exactly with no letterboxing, because 480x360 is 4:3.
 > renders 1:1 and stays crisp. Scaling the source resamples it and softens the glyphs. If
 > you want it larger, scale the camera and overlay together as a group.
 
+> **Overlay freezes when you click into your game?** Install the plugin below.
+
+---
+
+## Keep it live while you play
+
+OBS's built-in browser only gets controller input while **OBS is the focused window**. That
+comes from the Windows controller API Chromium uses, not from the overlay, and no web page
+can work around it: on its own, the overlay freezes the moment you click into your game.
+
+**Gamepad Background Input** is a tiny OBS plugin that fixes it. While OBS is in the
+background it fills in the controller state from XInput, which has no focus rule. While OBS
+is focused, nothing changes.
+
+1. Download `gamepad-background-input-1.0.0-windows-x64.zip` from the
+   [latest release](../../releases/latest)
+2. Close OBS, unzip the whole download, run **`install.cmd`** (no admin needed)
+3. Start OBS. **Help, Log Files, View Current Log** shows `[gamepad-background-input]`
+   lines when it's running
+
+| | |
+|---|---|
+| **Runs only inside OBS** | It never loads into a game, so your games get exactly the input they always did. No double input. |
+| **Read-only** | No virtual controller, nothing sent anywhere, rumble untouched. |
+| **No added latency** | Reading XInput takes microseconds and doesn't change your controller's polling rate. Empty controller slots are never polled per frame. |
+| **Idle until needed** | It waits until a browser source actually reads a controller. |
+
+Needs **OBS 33 or newer** on 64-bit Windows, and an Xbox-style (XInput) controller, such as
+an 8BitDo in X-input or Xbox mode. With several connected, it feeds the first. On OBS 32 or
+older, put the DLL in a `bin\64bit` folder inside the plugin folder instead.
+
+Uninstall with `uninstall.cmd`, or delete `C:\ProgramData\obs-studio\plugins\gamepad-background-input`.
+Source and build script: [`plugin/`](plugin).
+
 ---
 
 ## Design notes
