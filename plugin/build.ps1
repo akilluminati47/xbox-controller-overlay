@@ -25,5 +25,15 @@ foreach ($f in 'install.cmd', 'uninstall.cmd', 'README.txt') {
     Copy-Item (Join-Path $root $f) $stage
 }
 $zip = Join-Path $dist "$name-$version-windows-x64.zip"
-Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip
+# Not Compress-Archive: PowerShell 5.1 writes backslashes into entry names.
+Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+$archive = [IO.Compression.ZipFile]::Open($zip, 'Create')
+try {
+    Get-ChildItem $stage -Recurse -File | Sort-Object FullName | ForEach-Object {
+        $entry = $_.FullName.Substring($stage.Length + 1).Replace('\', '/')
+        [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $_.FullName, $entry, 'Optimal')
+    }
+} finally {
+    $archive.Dispose()
+}
 Write-Host "Built $zip"
